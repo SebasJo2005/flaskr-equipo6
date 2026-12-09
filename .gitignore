@@ -96,6 +96,26 @@ ENV/
 
 # SQLite database
 *.db
+*.sqlite
+*.sqlite3
 
-# PyCharm settings
+# Test / coverage artifacts
+.pytest_cache/
+coverage/
+.coverage/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor / IDE settings
 .idea
+.vscode/
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
