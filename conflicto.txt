@@ -1,3 +1,3 @@
 Proyecto: Flaskr
-Responsable: Equipo 6
+Responsable: Sebastian Cordova
 Estado: Version inicial
