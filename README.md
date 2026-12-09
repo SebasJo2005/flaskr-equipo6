@@ -50,6 +50,68 @@ flaskr-equipo6/
 `-- setup.py               # Empaquetado e instalacion del proyecto
 ```
 
+## Instalacion
+
+### Requisitos previos
+
+- Python 3.8 o superior.
+- `pip` actualizado.
+
+### Pasos
+
+1. Clona el repositorio y accede a la carpeta del proyecto:
+
+   ```text
+   git clone https://github.com/SebasJo2005/flaskr-equipo6.git
+   cd flaskr-equipo6
+   ```
+
+2. Crea y activa un entorno virtual:
+
+   ```text
+   python -m venv env
+   env\Scripts\activate.bat
+   ```
+
+   En Linux o macOS:
+
+   ```text
+   python3 -m venv env
+   source env/bin/activate
+   ```
+
+3. Instala las dependencias del proyecto:
+
+   ```text
+   pip install --editable .
+   ```
+
+   Si solo necesitas las dependencias declaradas:
+
+   ```text
+   pip install -r requirements.txt
+   ```
+
+4. Inicializa la base de datos:
+
+   ```text
+   flask initdb
+   ```
+
+5. Ejecuta la aplicacion:
+
+   ```text
+   flask run
+   ```
+
+   La aplicacion estara disponible en <http://127.0.0.1:5000/>.
+
+### Ejecucion de las pruebas
+
+```text
+pytest
+```
+
 ## Tecnologias utilizadas
 
 - Python 3
