@@ -6,7 +6,7 @@ Typical usage:
 manage.py run
 
 or to initialize the database:
-manage.py init_db
+manage.py initdb
 
 Make IDE debugging easier.
 """
