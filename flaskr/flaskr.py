@@ -78,11 +78,20 @@ def add_entry():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
+    """Valida las credenciales del usuario y crea la sesion."""
     error = None
     if request.method == 'POST':
-        if request.form['username'] != app.config['USERNAME']:
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+
+        # Se valida primero que los campos obligatorios esten presentes.
+        if not username:
+            error = 'Username is required'
+        elif not password:
+            error = 'Password is required'
+        elif username != app.config['USERNAME']:
             error = 'Invalid username'
-        elif request.form['password'] != app.config['PASSWORD']:
+        elif password != app.config['PASSWORD']:
             error = 'Invalid password'
         else:
             session['logged_in'] = True
