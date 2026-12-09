@@ -30,6 +30,29 @@ class FlaskrTestCase(unittest.TestCase):
         rv = self.login('admin', 'defaultx')
         assert b'Invalid password' in rv.data
 
+    def test_login_required_to_add_entry(self):
+        rv = self.app.post('/add', data=dict(
+            title='Unauthorized',
+            text='This entry should not be created'
+        ))
+        assert rv.status_code == 401
+
+    def test_login_with_wrong_username(self):
+        rv = self.login('wrong-user', 'default')
+        assert b'Invalid username' in rv.data
+
+    def test_login_with_wrong_password(self):
+        rv = self.login('admin', 'wrong-password')
+        assert b'Invalid password' in rv.data
+
+    def test_logout_removes_session(self):
+        self.login('admin', 'default')
+        rv = self.logout()
+        assert b'You were logged out' in rv.data
+        # Despues de cerrar sesion el formulario de publicacion no aparece.
+        rv = self.app.get('/')
+        assert b'add-entry' not in rv.data
+
     def test_messages(self):
         self.login('admin', 'default')
         rv = self.app.post('/add', data=dict(
