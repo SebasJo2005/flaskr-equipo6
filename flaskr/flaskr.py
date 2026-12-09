@@ -12,11 +12,19 @@ app.config.update(dict(
     DATABASE=os.path.join(app.root_path, 'flaskr.db'),
     SECRET_KEY='development key',
     USERNAME='admin',
-    PASSWORD='default'
+    PASSWORD='default123'
 ))
+
+# Longitud minima requerida para las contrasenas (SC-01).
+MIN_PASSWORD_LENGTH = 8
 
 # FLASKR_SETTINGS points to a config file
 app.config.from_envvar('FLASKR_SETTINGS', silent=True)
+
+
+def validate_password(password):
+    """Comprueba que la contrasena cumpla la longitud minima requerida."""
+    return bool(password) and len(password) >= MIN_PASSWORD_LENGTH
 
 
 def init_db():
@@ -101,6 +109,9 @@ def login():
             error = 'Password is required'
         elif username != app.config['USERNAME']:
             error = 'Invalid username'
+        elif not validate_password(password):
+            error = 'Password must be at least {} characters long'.format(
+                MIN_PASSWORD_LENGTH)
         elif password != app.config['PASSWORD']:
             error = 'Invalid password'
         else:

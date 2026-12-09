@@ -31,7 +31,9 @@ principales de Flask:
 | Publicacion de entradas | Permite agregar una entrada con titulo y texto. |
 | Inicializacion de BD | Crea el esquema de la base de datos SQLite. |
 
-Las credenciales por defecto son usuario `admin` y contrasena `default`.
+Las credenciales por defecto son usuario `admin` y contrasena `default123`.
+Por seguridad, la aplicacion exige una contrasena de al menos **8 caracteres**
+(SC-01, version v1.0.1).
 
 ## Estructura del repositorio
 
