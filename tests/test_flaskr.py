@@ -21,17 +21,21 @@ class FlaskrTestCase(unittest.TestCase):
         assert b'No entries here so far' in rv.data
 
     def test_login_logout(self):
-        rv = self.login('admin', 'default')
+        rv = self.login('admin', 'default123')
         assert b'You were logged in' in rv.data
         rv = self.logout()
         assert b'You were logged out' in rv.data
-        rv = self.login('adminx', 'default')
+        rv = self.login('adminx', 'default123')
         assert b'Invalid username' in rv.data
         rv = self.login('admin', 'defaultx')
         assert b'Invalid password' in rv.data
 
+    def test_password_minimum_length(self):
+        rv = self.login('admin', 'corta')
+        assert b'Password must be at least 8 characters long' in rv.data
+
     def test_messages(self):
-        self.login('admin', 'default')
+        self.login('admin', 'default123')
         rv = self.app.post('/add', data=dict(
             title='<Hello>',
             text='<strong>HTML</strong> allowed here'
