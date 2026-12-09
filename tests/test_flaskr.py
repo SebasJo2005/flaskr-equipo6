@@ -63,6 +63,37 @@ class FlaskrTestCase(unittest.TestCase):
         assert b'&lt;Hello&gt;' in rv.data
         assert b'<strong>HTML</strong> allowed here' in rv.data
 
+    def test_multiple_entries_are_listed(self):
+        self.login('admin', 'default')
+        self.app.post('/add', data=dict(
+            title='Primera entrada',
+            text='Contenido de la primera entrada'
+        ), follow_redirects=True)
+        self.app.post('/add', data=dict(
+            title='Segunda entrada',
+            text='Contenido de la segunda entrada'
+        ), follow_redirects=True)
+        rv = self.app.get('/')
+        assert b'Primera entrada' in rv.data
+        assert b'Segunda entrada' in rv.data
+
+    def test_entries_are_sorted_newest_first(self):
+        self.login('admin', 'default')
+        self.app.post('/add', data=dict(title='Antigua', text='Entrada antigua'),
+                      follow_redirects=True)
+        self.app.post('/add', data=dict(title='Reciente', text='Entrada reciente'),
+                      follow_redirects=True)
+        rv = self.app.get('/')
+        # La entrada mas reciente debe aparecer antes que la antigua.
+        assert rv.data.index(b'Reciente') < rv.data.index(b'Antigua')
+
+    def test_entry_form_hidden_for_anonymous_users(self):
+        rv = self.app.get('/')
+        assert b'add-entry' not in rv.data
+        self.login('admin', 'default')
+        rv = self.app.get('/')
+        assert b'add-entry' in rv.data
+
     def login(self, username, password):
         return self.app.post('/login', data=dict(
             username=username,
